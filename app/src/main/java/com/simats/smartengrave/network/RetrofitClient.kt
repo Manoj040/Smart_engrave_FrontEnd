@@ -7,9 +7,8 @@ import retrofit2.converter.gson.GsonConverterFactory
 import java.util.concurrent.TimeUnit
 
 object RetrofitClient {
-    // 1. Double-check this IP. If using Windows Hotspot, it's usually 192.168.137.1
-    // 2. Ensure the port 8000 is open in Windows Firewall.
-    private const val BASE_URL = "http://192.168.137.80:8000/"
+    // Ensuring the BASE_URL ends with a trailing slash as per Retrofit best practices
+    private const val BASE_URL = "https://sp28hrd9-8000.inc1.devtunnels.ms/"
 
     private val logging = HttpLoggingInterceptor().apply {
         level = HttpLoggingInterceptor.Level.BODY
@@ -25,7 +24,6 @@ object RetrofitClient {
                 .build()
             chain.proceed(request)
         }
-        // Increased timeouts to give the backend more time to process requests
         .connectTimeout(30, TimeUnit.SECONDS)
         .readTimeout(30, TimeUnit.SECONDS)
         .writeTimeout(30, TimeUnit.SECONDS)

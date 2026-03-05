@@ -358,9 +358,10 @@ class MainActivity : AppCompatActivity() {
         }
 
         findViewById<Button>(R.id.verify_otp_button).setOnClickListener {
+            val email = findViewById<EditText>(R.id.forgot_email_input).text.toString().trim()
             val otp = findViewById<EditText>(R.id.otp_input).text.toString().trim()
             if (otp.isEmpty()) return@setOnClickListener
-            RetrofitClient.instance.verifyOtp(VerifyOtpRequest(otp)).enqueue(object : Callback<VerifyOtpResponse> {
+            RetrofitClient.instance.verifyOtp(VerifyOtpRequest(email, otp)).enqueue(object : Callback<VerifyOtpResponse> {
                 override fun onResponse(call: Call<VerifyOtpResponse>, response: Response<VerifyOtpResponse>) {
                     if (response.isSuccessful && response.body()?.status == "success") {
                         resetToken = response.body()?.reset_token
