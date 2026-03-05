@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Semantic Mapping for Night -->
+    <color name="bg_color">@color/bg_dark</color>
+    <color name="card_bg">@color/card_bg_dark</color>
+    <color name="card_border">@color/card_border_dark</color>
+    <color name="text_color">@color/text_main_dark</color>
+    <color name="text_grey">@color/text_grey_dark</color>
+    <color name="tab_bg">@color/tab_bg_dark</color>
+    <color name="input_bg">@color/input_bg_dark</color>
+</resources>

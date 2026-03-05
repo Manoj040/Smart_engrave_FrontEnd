@@ -1,0 +1,1076 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg_color"
+    tools:context=".MainActivity">
+
+    <!-- Home Page Content -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/home_content"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:visibility="gone"
+        android:alpha="0">
+
+        <!-- Top Header -->
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/home_header"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:padding="24dp"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent">
+
+                <TextView
+                    android:id="@+id/welcome_label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Welcome to SmartEngrave,"
+                    android:fontFamily="sans-serif"
+                    android:textColor="@color/text_grey"
+                    android:textSize="14sp" />
+
+                <TextView
+                    android:id="@+id/welcome_text"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="User"
+                    android:fontFamily="sans-serif-bold"
+                    android:textColor="@color/text_color"
+                    android:textSize="22sp" />
+            </LinearLayout>
+
+            <ImageView
+                android:id="@+id/theme"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:background="@drawable/home_card_bg"
+                android:padding="10dp"
+                android:src="@drawable/theme"
+                app:layout_constraintEnd_toStartOf="@id/logout_container"
+                app:layout_constraintTop_toTopOf="parent"
+                android:layout_marginEnd="12dp"
+                app:tint="@color/text_color" />
+
+            <FrameLayout
+                android:id="@+id/logout_container"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:background="@drawable/home_card_bg"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="parent">
+                <ImageView
+                    android:id="@+id/logout_button"
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:layout_gravity="center"
+                    android:src="@drawable/log"
+                    app:tint="@color/error_red" />
+            </FrameLayout>
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <androidx.core.widget.NestedScrollView
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            app:layout_constraintBottom_toTopOf="@id/bottom_bar"
+            app:layout_constraintTop_toBottomOf="@id/home_header">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="20dp">
+
+                <!-- Connection Section -->
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/home_card_bg"
+                    android:padding="20dp"
+                    android:elevation="2dp">
+
+                    <TextView
+                        android:id="@+id/conn_title"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:text="Machine Connectivity"
+                        android:fontFamily="sans-serif-bold"
+                        android:textColor="@color/primary_blue"
+                        android:textSize="14sp"
+                        android:layout_marginEnd="8dp"
+                        app:layout_constraintTop_toTopOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintEnd_toStartOf="@+id/text_conn_status"/>
+
+                    <TextView
+                        android:id="@+id/text_conn_status"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="○ DISCONNECTED"
+                        android:textColor="@color/error_red"
+                        android:textSize="10sp"
+                        android:fontFamily="sans-serif-bold"
+                        app:layout_constraintTop_toTopOf="parent"
+                        app:layout_constraintEnd_toEndOf="parent"/>
+
+                    <LinearLayout
+                        android:id="@+id/conn_type_row"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="16dp"
+                        android:orientation="horizontal"
+                        app:layout_constraintTop_toBottomOf="@id/conn_title">
+
+                        <LinearLayout
+                            android:id="@+id/btn_bluetooth"
+                            android:layout_width="0dp"
+                            android:layout_height="60dp"
+                            android:layout_weight="1"
+                            android:layout_marginEnd="6dp"
+                            android:background="@drawable/home_card_bg"
+                            android:gravity="center"
+                            android:orientation="vertical">
+                            <ImageView android:layout_width="20dp" android:layout_height="20dp" android:src="@android:drawable/stat_sys_data_bluetooth" app:tint="@color/primary_blue"/>
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="BT" android:textSize="10sp" android:layout_marginTop="4dp" android:fontFamily="sans-serif-bold"/>
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:id="@+id/btn_wifi"
+                            android:layout_width="0dp"
+                            android:layout_height="60dp"
+                            android:layout_weight="1"
+                            android:layout_marginHorizontal="3dp"
+                            android:background="@drawable/home_card_bg"
+                            android:gravity="center"
+                            android:orientation="vertical">
+                            <ImageView android:layout_width="20dp" android:layout_height="20dp" android:src="@drawable/ic_wifi" app:tint="@color/primary_blue"/>
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="WiFi" android:textSize="10sp" android:layout_marginTop="4dp" android:fontFamily="sans-serif-bold"/>
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:id="@+id/btn_usb"
+                            android:layout_width="0dp"
+                            android:layout_height="60dp"
+                            android:layout_weight="1"
+                            android:layout_marginStart="6dp"
+                            android:background="@drawable/home_card_bg"
+                            android:gravity="center"
+                            android:orientation="vertical">
+                            <ImageView android:layout_width="20dp" android:layout_height="20dp" android:src="@android:drawable/ic_menu_share" app:tint="@color/primary_blue"/>
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="USB" android:textSize="10sp" android:layout_marginTop="4dp" android:fontFamily="sans-serif-bold"/>
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <Spinner
+                        android:id="@+id/spinner_port"
+                        android:layout_width="match_parent"
+                        android:layout_height="48dp"
+                        android:layout_marginTop="16dp"
+                        android:background="@drawable/input_field_bg"
+                        app:layout_constraintTop_toBottomOf="@id/conn_type_row"/>
+
+                    <Button
+                        android:id="@+id/btn_connect"
+                        android:layout_width="match_parent"
+                        android:layout_height="50dp"
+                        android:layout_marginTop="16dp"
+                        android:text="LINK DEVICE"
+                        android:textSize="12sp"
+                        android:fontFamily="sans-serif-bold"
+                        android:backgroundTint="@color/primary_blue"
+                        app:cornerRadius="12dp"
+                        app:layout_constraintTop_toBottomOf="@id/spinner_port"/>
+
+                </androidx.constraintlayout.widget.ConstraintLayout>
+
+                <!-- Manual Jogging Section -->
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:id="@+id/jog_card"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="20dp"
+                    android:background="@drawable/home_card_bg"
+                    android:padding="20dp"
+                    android:elevation="2dp">
+
+                    <TextView
+                        android:id="@+id/jog_title"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Manual Positioning"
+                        android:fontFamily="sans-serif-bold"
+                        android:textColor="@color/primary_blue"
+                        android:textSize="14sp"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent" />
+
+                    <LinearLayout
+                        android:id="@+id/jog_step_row"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintTop_toTopOf="parent">
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Step:" android:textSize="10sp" android:textColor="@color/text_grey"/>
+                        <EditText
+                            android:id="@+id/home_edit_jog_step"
+                            android:layout_width="45dp"
+                            android:layout_height="32dp"
+                            android:layout_marginStart="4dp"
+                            android:background="@drawable/input_field_bg"
+                            android:text="5.0"
+                            android:textSize="12sp"
+                            android:gravity="center"
+                            android:inputType="numberDecimal"/>
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="mm" android:textSize="10sp" android:layout_marginStart="2dp" android:textColor="@color/text_grey"/>
+                    </LinearLayout>
+
+                    <GridLayout
+                        android:id="@+id/jog_grid"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="16dp"
+                        android:columnCount="3"
+                        app:layout_constraintTop_toBottomOf="@id/jog_title"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintEnd_toEndOf="parent">
+
+                        <ImageButton android:id="@+id/home_btn_up_left" android:layout_width="44dp" android:layout_height="44dp" android:src="@android:drawable/arrow_up_float" android:rotation="-45" android:background="@drawable/home_card_bg" app:tint="@color/primary_blue" android:layout_margin="4dp"/>
+                        <ImageButton android:id="@+id/home_btn_up" android:layout_width="44dp" android:layout_height="44dp" android:src="@android:drawable/arrow_up_float" android:background="@drawable/home_card_bg" app:tint="@color/primary_blue" android:layout_margin="4dp"/>
+                        <ImageButton android:id="@+id/home_btn_up_right" android:layout_width="44dp" android:layout_height="44dp" android:src="@android:drawable/arrow_up_float" android:rotation="45" android:background="@drawable/home_card_bg" app:tint="@color/primary_blue" android:layout_margin="4dp"/>
+
+                        <ImageButton android:id="@+id/home_btn_left" android:layout_width="44dp" android:layout_height="44dp" android:src="@android:drawable/arrow_down_float" android:rotation="90" android:background="@drawable/home_card_bg" app:tint="@color/primary_blue" android:layout_margin="4dp"/>
+                        <ImageButton android:id="@+id/home_btn_home" android:layout_width="44dp" android:layout_height="44dp" android:src="@android:drawable/ic_menu_mylocation" android:background="@drawable/btn_direction_bg" app:tint="@color/white" android:layout_margin="4dp"/>
+                        <ImageButton android:id="@+id/home_btn_right" android:layout_width="44dp" android:layout_height="44dp" android:src="@android:drawable/arrow_down_float" android:rotation="270" android:background="@drawable/home_card_bg" app:tint="@color/primary_blue" android:layout_margin="4dp"/>
+
+                        <ImageButton android:id="@+id/home_btn_down_left" android:layout_width="44dp" android:layout_height="44dp" android:src="@android:drawable/arrow_down_float" android:rotation="45" android:background="@drawable/home_card_bg" app:tint="@color/primary_blue" android:layout_margin="4dp"/>
+                        <ImageButton android:id="@+id/home_btn_down" android:layout_width="44dp" android:layout_height="44dp" android:src="@android:drawable/arrow_down_float" android:background="@drawable/home_card_bg" app:tint="@color/primary_blue" android:layout_margin="4dp"/>
+                        <ImageButton android:id="@+id/home_btn_down_right" android:layout_width="44dp" android:layout_height="44dp" android:src="@android:drawable/arrow_down_float" android:rotation="-45" android:background="@drawable/home_card_bg" app:tint="@color/primary_blue" android:layout_margin="4dp"/>
+                    </GridLayout>
+
+                    <!-- ADDED: Homing X and Y buttons -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:layout_marginTop="16dp"
+                        android:gravity="center"
+                        app:layout_constraintTop_toBottomOf="@id/jog_grid">
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/home_btn_x_home"
+                            style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                            android:layout_width="0dp"
+                            android:layout_weight="1"
+                            android:layout_height="56dp"
+                            android:text="X HOME"
+                            android:textSize="13sp"
+                            android:layout_marginEnd="8dp"
+                            app:strokeColor="@color/primary_blue"
+                            app:strokeWidth="1dp"
+                            app:cornerRadius="12dp"
+                            android:textColor="@color/primary_blue"
+                            android:fontFamily="sans-serif-medium"/>
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/home_btn_y_home"
+                            style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                            android:layout_width="0dp"
+                            android:layout_weight="1"
+                            android:layout_height="56dp"
+                            android:text="Y HOME"
+                            android:textSize="13sp"
+                            android:layout_marginStart="8dp"
+                            app:strokeColor="@color/primary_blue"
+                            app:strokeWidth="1dp"
+                            app:cornerRadius="12dp"
+                            android:textColor="@color/primary_blue"
+                            android:fontFamily="sans-serif-medium"/>
+                    </LinearLayout>
+                </androidx.constraintlayout.widget.ConstraintLayout>
+
+                <!-- Terminal Console Section -->
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:id="@+id/quick_command_card"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="20dp"
+                    android:background="@drawable/home_card_bg"
+                    android:padding="20dp"
+                    android:elevation="2dp">
+
+                    <TextView
+                        android:id="@+id/cmd_title"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Terminal Console"
+                        android:fontFamily="sans-serif-bold"
+                        android:textColor="@color/primary_blue"
+                        android:textSize="14sp"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:layout_marginTop="16dp"
+                        app:layout_constraintTop_toBottomOf="@id/cmd_title">
+
+                        <EditText
+                            android:id="@+id/home_edit_command"
+                            android:layout_width="0dp"
+                            android:layout_weight="1"
+                            android:layout_height="50dp"
+                            android:hint="Send G-Code..."
+                            android:textSize="13sp"
+                            android:paddingStart="12dp"
+                            android:background="@drawable/input_field_bg"
+                            android:inputType="textCapCharacters" />
+
+                        <ImageButton
+                            android:id="@+id/home_btn_send_command"
+                            android:layout_width="50dp"
+                            android:layout_height="50dp"
+                            android:layout_marginStart="8dp"
+                            android:src="@android:drawable/ic_menu_send"
+                            android:background="@drawable/btn_direction_bg"
+                            app:tint="@color/white" />
+                    </LinearLayout>
+                </androidx.constraintlayout.widget.ConstraintLayout>
+
+                <!-- Design Import Section -->
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:id="@+id/import_card"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="20dp"
+                    android:background="@drawable/home_card_bg"
+                    android:padding="20dp"
+                    android:elevation="2dp">
+
+                    <TextView
+                        android:id="@+id/import_title"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Project Source"
+                        android:fontFamily="sans-serif-bold"
+                        android:textColor="@color/primary_blue"
+                        android:textSize="14sp"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent" />
+
+                    <LinearLayout
+                        android:id="@+id/import_btns"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:layout_marginTop="16dp"
+                        app:layout_constraintTop_toBottomOf="@id/import_title">
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btn_select_image"
+                            style="?attr/materialButtonOutlinedStyle"
+                            android:layout_width="0dp"
+                            android:layout_weight="1"
+                            android:layout_height="56dp"
+                            android:text="SELECT IMAGE"
+                            android:textSize="11sp"
+                            android:layout_marginEnd="6dp"
+                            android:padding="0dp"
+                            android:insetTop="0dp"
+                            android:insetBottom="0dp"
+                            app:cornerRadius="12dp"/>
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btn_import_gcode"
+                            style="?attr/materialButtonOutlinedStyle"
+                            android:layout_width="0dp"
+                            android:layout_weight="1"
+                            android:layout_height="56dp"
+                            android:text="IMPORT G-CODE"
+                            android:textSize="11sp"
+                            android:layout_marginStart="6dp"
+                            android:padding="0dp"
+                            android:insetTop="0dp"
+                            android:insetBottom="0dp"
+                            app:cornerRadius="12dp"/>
+                    </LinearLayout>
+
+                </androidx.constraintlayout.widget.ConstraintLayout>
+
+                <!-- Status Card -->
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:id="@+id/image_loaded_card"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="20dp"
+                    android:background="@drawable/home_card_bg"
+                    android:padding="16dp"
+                    android:visibility="gone"
+                    android:elevation="2dp">
+
+                    <ImageView
+                        android:id="@+id/main_image_preview"
+                        android:layout_width="60dp"
+                        android:layout_height="60dp"
+                        android:scaleType="centerCrop"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent"
+                        app:layout_constraintBottom_toBottomOf="parent"/>
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="16dp"
+                        android:orientation="vertical"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toEndOf="@id/main_image_preview"
+                        app:layout_constraintTop_toTopOf="@id/main_image_preview"
+                        app:layout_constraintBottom_toBottomOf="@id/main_image_preview">
+
+                        <TextView
+                            android:id="@+id/loaded_file_name"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="design.png"
+                            android:fontFamily="sans-serif-bold"
+                            android:textColor="@color/text_color"
+                            android:textSize="14sp"/>
+
+                        <TextView
+                            android:id="@+id/loaded_conn_type"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Ready for processing"
+                            android:textColor="@color/text_grey"
+                            android:textSize="11sp"/>
+                    </LinearLayout>
+                </androidx.constraintlayout.widget.ConstraintLayout>
+
+                <!-- Recent Files Section -->
+                <LinearLayout
+                    android:id="@+id/recent_files_section"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="20dp"
+                    android:orientation="vertical"
+                    android:visibility="gone">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Recent Design"
+                        android:fontFamily="sans-serif-bold"
+                        android:textColor="@color/text_grey"
+                        android:textSize="12sp" />
+
+                    <androidx.constraintlayout.widget.ConstraintLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:background="@drawable/home_card_bg"
+                        android:padding="12dp">
+
+                        <ImageView
+                            android:id="@+id/recent_image_preview"
+                            android:layout_width="50dp"
+                            android:layout_height="50dp"
+                            android:scaleType="centerCrop"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintTop_toTopOf="parent"
+                            app:layout_constraintBottom_toBottomOf="parent"/>
+
+                        <TextView
+                            android:id="@+id/recent_file_name"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="12dp"
+                            android:text="recent_design.png"
+                            android:fontFamily="sans-serif-medium"
+                            android:textColor="@color/text_color"
+                            android:textSize="13sp"
+                            app:layout_constraintEnd_toEndOf="parent"
+                            app:layout_constraintStart_toEndOf="@id/recent_image_preview"
+                            app:layout_constraintTop_toTopOf="@id/recent_image_preview"
+                            app:layout_constraintBottom_toBottomOf="@id/recent_image_preview"/>
+                    </androidx.constraintlayout.widget.ConstraintLayout>
+                </LinearLayout>
+
+            </LinearLayout>
+        </androidx.core.widget.NestedScrollView>
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/bottom_bar"
+            android:layout_width="match_parent"
+            android:layout_height="80dp"
+            android:paddingHorizontal="24dp"
+            android:paddingVertical="12dp"
+            app:layout_constraintBottom_toBottomOf="parent">
+
+            <Button
+                android:id="@+id/next_button"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:backgroundTint="@color/primary_blue"
+                android:text="CONTINUE TO PROCESS"
+                android:fontFamily="sans-serif-bold"
+                android:textColor="@color/white"
+                app:cornerRadius="28dp" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <!-- Splash Content -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/splash_content"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/bg_dark">
+
+        <com.simats.smartengrave.ui.SplashParticleView
+            android:id="@+id/particle_view"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/logo_container"
+            android:layout_width="120dp"
+            android:layout_height="120dp"
+            android:clipToOutline="true"
+            app:cardCornerRadius="32dp"
+            app:cardElevation="0dp"
+            app:strokeWidth="0dp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintVertical_bias="0.4">
+
+            <ImageView
+                android:id="@+id/logo"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:scaleType="centerCrop"
+                android:src="@drawable/logo" />
+
+        </com.google.android.material.card.MaterialCardView>
+
+        <TextView
+            android:id="@+id/title"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:text="SmartEngrave"
+            android:fontFamily="sans-serif-medium"
+            android:textColor="@color/white"
+            android:textSize="32sp"
+            android:textStyle="bold"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/logo_container" />
+
+        <TextView
+            android:id="@+id/subtitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="Precision in Every Engraving"
+            android:fontFamily="sans-serif"
+            android:textColor="@color/white"
+            android:textSize="16sp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/title" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <!-- Auth Sections -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/login_content"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:visibility="gone"
+        android:alpha="0">
+
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/login_logo_container"
+            android:layout_width="100dp"
+            android:layout_height="100dp"
+            android:layout_marginTop="60dp"
+            android:clipToOutline="true"
+            app:cardCornerRadius="28dp"
+            app:cardElevation="0dp"
+            app:strokeWidth="0dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <ImageView
+                android:id="@+id/login_logo"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:scaleType="centerCrop"
+                android:src="@drawable/logo" />
+
+        </com.google.android.material.card.MaterialCardView>
+
+        <TextView
+            android:id="@+id/login_title"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:text="SmartEngrave"
+            android:fontFamily="sans-serif-medium"
+            android:textColor="@color/primary_blue"
+            android:textSize="28sp"
+            android:textStyle="bold"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/login_logo_container" />
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/login_card"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_margin="24dp"
+            android:padding="32dp"
+            android:background="@drawable/home_card_bg"
+            android:elevation="4dp"
+            app:layout_constraintTop_toBottomOf="@id/login_title"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintVertical_bias="0.3">
+
+            <TextView
+                android:id="@+id/sign_in_header"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Welcome Back"
+                android:fontFamily="sans-serif-medium"
+                android:textColor="@color/text_color"
+                android:textSize="24sp"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <EditText
+                android:id="@+id/login_email_input"
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:layout_marginTop="32dp"
+                android:background="@drawable/input_field_bg"
+                android:hint="Email Address"
+                android:textColorHint="@color/text_grey"
+                android:paddingStart="16dp"
+                android:textColor="@color/text_color"
+                android:inputType="textEmailAddress"
+                app:layout_constraintTop_toBottomOf="@id/sign_in_header" />
+
+            <EditText
+                android:id="@+id/login_password_input"
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:layout_marginTop="16dp"
+                android:background="@drawable/input_field_bg"
+                android:hint="Password"
+                android:textColorHint="@color/text_grey"
+                android:paddingStart="16dp"
+                android:textColor="@color/text_color"
+                android:inputType="textPassword"
+                app:layout_constraintTop_toBottomOf="@id/login_email_input" />
+
+            <TextView
+                android:id="@+id/forgot_password"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="Forgot Password?"
+                android:textColor="@color/primary_blue"
+                android:textSize="14sp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/login_password_input" />
+
+            <Button
+                android:id="@+id/sign_in_button"
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:layout_marginTop="32dp"
+                android:text="SIGN IN"
+                android:fontFamily="sans-serif-bold"
+                android:backgroundTint="@color/primary_blue"
+                android:textColor="@color/white"
+                app:cornerRadius="28dp"
+                app:layout_constraintTop_toBottomOf="@id/forgot_password" />
+
+            <TextView
+                android:id="@+id/sign_up"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp"
+                android:text="Create an Account"
+                android:fontFamily="sans-serif-bold"
+                android:textColor="@color/primary_blue"
+                android:textSize="14sp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/sign_in_button" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/signup_content"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:visibility="gone"
+        android:alpha="0">
+
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/signup_logo_container"
+            android:layout_width="100dp"
+            android:layout_height="100dp"
+            android:layout_marginTop="40dp"
+            android:clipToOutline="true"
+            app:cardCornerRadius="28dp"
+            app:cardElevation="0dp"
+            app:strokeWidth="0dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <ImageView
+                android:id="@+id/signup_logo"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:scaleType="centerCrop"
+                android:src="@drawable/logo" />
+
+        </com.google.android.material.card.MaterialCardView>
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/signup_card"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_margin="24dp"
+            android:padding="32dp"
+            android:background="@drawable/home_card_bg"
+            android:elevation="4dp"
+            app:layout_constraintTop_toBottomOf="@id/signup_logo_container"
+            app:layout_constraintBottom_toBottomOf="parent">
+
+            <TextView
+                android:id="@+id/sign_up_header"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Create Account"
+                android:fontFamily="sans-serif-medium"
+                android:textColor="@color/text_color"
+                android:textSize="24sp"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <EditText
+                android:id="@+id/name_input"
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:layout_marginTop="24dp"
+                android:background="@drawable/input_field_bg"
+                android:hint="Full Name"
+                android:textColorHint="@color/text_grey"
+                android:paddingStart="16dp"
+                android:textColor="@color/text_color"
+                android:inputType="textPersonName"
+                app:layout_constraintTop_toBottomOf="@id/sign_up_header" />
+
+            <EditText
+                android:id="@+id/signup_email_input"
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:layout_marginTop="16dp"
+                android:background="@drawable/input_field_bg"
+                android:hint="Email Address"
+                android:textColorHint="@color/text_grey"
+                android:paddingStart="16dp"
+                android:textColor="@color/text_color"
+                android:inputType="textEmailAddress"
+                app:layout_constraintTop_toBottomOf="@id/name_input" />
+
+            <EditText
+                android:id="@+id/signup_password_input"
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:layout_marginTop="16dp"
+                android:background="@drawable/input_field_bg"
+                android:hint="Password"
+                android:textColorHint="@color/text_grey"
+                android:paddingStart="16dp"
+                android:textColor="@color/text_color"
+                android:inputType="textPassword"
+                app:layout_constraintTop_toBottomOf="@id/signup_email_input" />
+
+            <EditText
+                android:id="@+id/signup_confirm_password_input"
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:layout_marginTop="16dp"
+                android:background="@drawable/input_field_bg"
+                android:hint="Confirm Password"
+                android:textColorHint="@color/text_grey"
+                android:paddingStart="16dp"
+                android:textColor="@color/text_color"
+                android:inputType="textPassword"
+                app:layout_constraintTop_toBottomOf="@id/signup_password_input" />
+
+            <Button
+                android:id="@+id/create_account_button"
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:layout_marginTop="24dp"
+                android:text="SIGN UP"
+                android:fontFamily="sans-serif-bold"
+                android:backgroundTint="@color/primary_blue"
+                android:textColor="@color/white"
+                app:cornerRadius="28dp"
+                app:layout_constraintTop_toBottomOf="@id/signup_confirm_password_input" />
+
+            <TextView
+                android:id="@+id/sign_in_link"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="Already have an account? Sign In"
+                android:fontFamily="sans-serif-bold"
+                android:textColor="@color/primary_blue"
+                android:textSize="14sp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/create_account_button" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/forgot_password_content"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:visibility="gone"
+        android:alpha="0">
+
+        <ImageButton
+            android:id="@+id/forgot_back_button"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_margin="16dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:src="@android:drawable/ic_menu_revert"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:tint="@color/text_color" />
+
+        <TextView
+            android:id="@+id/forgot_header"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="100dp"
+            android:text="Forgot Password"
+            android:textSize="24sp"
+            android:textStyle="bold"
+            android:textColor="@color/text_color"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <EditText
+            android:id="@+id/forgot_email_input"
+            android:layout_width="0dp"
+            android:layout_height="56dp"
+            android:layout_marginHorizontal="24dp"
+            android:layout_marginTop="32dp"
+            android:background="@drawable/input_field_bg"
+            android:hint="Email Address"
+            android:inputType="textEmailAddress"
+            android:paddingHorizontal="16dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/forgot_header" />
+
+        <Button
+            android:id="@+id/send_otp_button"
+            android:layout_width="0dp"
+            android:layout_height="56dp"
+            android:layout_marginHorizontal="24dp"
+            android:layout_marginTop="24dp"
+            android:text="SEND OTP"
+            app:cornerRadius="28dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/forgot_email_input" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/verify_otp_content"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:visibility="gone"
+        android:alpha="0">
+
+        <ImageButton
+            android:id="@+id/verify_back_button"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_margin="16dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:src="@android:drawable/ic_menu_revert"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:tint="@color/text_color" />
+
+        <TextView
+            android:id="@+id/verify_header"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="100dp"
+            android:text="Verify OTP"
+            android:textSize="24sp"
+            android:textStyle="bold"
+            android:textColor="@color/text_color"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <TextView
+            android:id="@+id/otp_sent_to"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="Sent to: example@mail.com"
+            android:textAlignment="center"
+            android:textColor="@color/text_grey"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/verify_header" />
+
+        <EditText
+            android:id="@+id/otp_input"
+            android:layout_width="0dp"
+            android:layout_height="56dp"
+            android:layout_marginHorizontal="24dp"
+            android:layout_marginTop="32dp"
+            android:background="@drawable/input_field_bg"
+            android:hint="Enter 6-digit OTP"
+            android:inputType="number"
+            android:maxLength="6"
+            android:textAlignment="center"
+            android:textSize="18sp"
+            android:paddingHorizontal="16dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/otp_sent_to" />
+
+        <Button
+            android:id="@+id/verify_otp_button"
+            android:layout_width="0dp"
+            android:layout_height="56dp"
+            android:layout_marginHorizontal="24dp"
+            android:layout_marginTop="24dp"
+            android:text="VERIFY"
+            app:cornerRadius="28dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/otp_input" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/reset_password_content"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:visibility="gone"
+        android:alpha="0">
+
+        <ImageButton
+            android:id="@+id/reset_back_button"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_margin="16dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:src="@android:drawable/ic_menu_revert"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:tint="@color/text_color" />
+
+        <TextView
+            android:id="@+id/reset_header"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="100dp"
+            android:text="Reset Password"
+            android:textSize="24sp"
+            android:textStyle="bold"
+            android:textColor="@color/text_color"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <EditText
+            android:id="@+id/new_password_input"
+            android:layout_width="0dp"
+            android:layout_height="56dp"
+            android:layout_marginHorizontal="24dp"
+            android:layout_marginTop="32dp"
+            android:background="@drawable/input_field_bg"
+            android:hint="New Password"
+            android:inputType="textPassword"
+            android:paddingHorizontal="16dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/reset_header" />
+
+        <EditText
+            android:id="@+id/confirm_password_input_reset"
+            android:layout_width="0dp"
+            android:layout_height="56dp"
+            android:layout_marginHorizontal="24dp"
+            android:layout_marginTop="16dp"
+            android:background="@drawable/input_field_bg"
+            android:hint="Confirm New Password"
+            android:inputType="textPassword"
+            android:paddingHorizontal="16dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/new_password_input" />
+
+        <Button
+            android:id="@+id/reset_password_button"
+            android:layout_width="0dp"
+            android:layout_height="56dp"
+            android:layout_marginHorizontal="24dp"
+            android:layout_marginTop="24dp"
+            android:text="RESET PASSWORD"
+            app:cornerRadius="28dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/confirm_password_input_reset" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <FrameLayout
+        android:id="@+id/command_button_container"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:visibility="gone"
+        app:layout_constraintBottom_toTopOf="@id/home_content" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

@@ -1,0 +1,672 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/root_layout"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg_color"
+    tools:context=".MachineControlActivity">
+
+    <!-- HEADER -->
+    <LinearLayout
+        android:id="@+id/header"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="SmartEngrave"
+            android:textColor="@color/primary_blue"
+            android:textSize="20sp"
+            android:fontFamily="sans-serif-bold"/>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="INDUSTRIAL LASER CONTROL v1.0"
+            android:textColor="@color/text_grey"
+            android:textSize="10sp"
+            android:fontFamily="sans-serif"/>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:gravity="center"
+                android:text="5"
+                android:textColor="@color/white"
+                android:textSize="14sp"
+                android:fontFamily="sans-serif-bold"
+                android:background="@drawable/section_number_bg"
+                android:padding="4dp"
+                app:backgroundTint="@color/primary_blue"/>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="12dp"
+                android:text="MACHINE CONTROL"
+                android:textColor="@color/text_color"
+                android:textSize="18sp"
+                android:fontFamily="sans-serif-bold"/>
+
+            <TextView
+                android:id="@+id/val_status"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="end"
+                android:text="○ IDLE"
+                android:textColor="@color/primary_blue"
+                android:fontFamily="sans-serif-bold"/>
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- SCROLL CONTENT -->
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/content_scroll"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:fillViewport="true"
+        android:paddingHorizontal="16dp"
+        app:layout_constraintTop_toBottomOf="@id/header"
+        app:layout_constraintBottom_toTopOf="@id/footer_buttons"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingBottom="20dp">
+
+            <!-- LIVE ENGRAVING CARD -->
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/home_card_bg"
+                android:padding="16dp"
+                android:elevation="2dp">
+
+                <TextView
+                    android:id="@+id/engrave_header"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="ACTIVE ENGRAVING"
+                    android:textColor="@color/primary_blue"
+                    android:textSize="12sp"
+                    android:fontFamily="sans-serif-bold"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"/>
+
+                <com.simats.smartengrave.ui.SimulationView
+                    android:id="@+id/simulationView"
+                    android:layout_width="0dp"
+                    android:layout_height="280dp"
+                    android:layout_marginTop="12dp"
+                    android:background="@color/input_bg"
+                    app:layout_constraintTop_toBottomOf="@id/engrave_header"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"/>
+
+                <ProgressBar
+                    android:id="@+id/progress_engrave"
+                    style="?android:attr/progressBarStyleHorizontal"
+                    android:layout_width="0dp"
+                    android:layout_height="8dp"
+                    android:layout_marginTop="12dp"
+                    android:progress="0"
+                    android:progressTint="@color/primary_blue"
+                    app:layout_constraintTop_toBottomOf="@id/simulationView"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"/>
+
+                <TextView
+                    android:id="@+id/val_progress"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:text="0%"
+                    android:textColor="@color/text_color"
+                    android:textSize="12sp"
+                    app:layout_constraintTop_toBottomOf="@id/progress_engrave"
+                    app:layout_constraintEnd_toEndOf="parent"/>
+
+                <SeekBar
+                    android:id="@+id/qualitySeek"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:max="100"
+                    android:progress="50"
+                    android:layout_marginTop="10dp"
+                    app:layout_constraintTop_toBottomOf="@id/val_progress"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"/>
+
+                <!-- Play / Pause / Stop -->
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:orientation="horizontal"
+                    app:layout_constraintTop_toBottomOf="@id/qualitySeek"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent">
+
+                    <ImageButton
+                        android:id="@+id/btn_engrave_play"
+                        android:layout_width="0dp"
+                        android:layout_height="56dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/home_card_bg"
+                        android:src="@android:drawable/ic_media_play"
+                        app:tint="@color/primary_blue"
+                        android:contentDescription="Play"/>
+
+                    <ImageButton
+                        android:id="@+id/btn_engrave_pause"
+                        android:layout_width="0dp"
+                        android:layout_height="56dp"
+                        android:layout_weight="1"
+                        android:layout_marginHorizontal="8dp"
+                        android:background="@drawable/home_card_bg"
+                        android:src="@android:drawable/ic_media_pause"
+                        app:tint="#FFC107"
+                        android:contentDescription="Pause"/>
+
+                    <ImageButton
+                        android:id="@+id/btn_engrave_stop"
+                        android:layout_width="0dp"
+                        android:layout_height="56dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/home_card_bg"
+                        android:src="@android:drawable/ic_delete"
+                        app:tint="@color/error_red"
+                        android:contentDescription="Stop"/>
+                </LinearLayout>
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <!-- POSITIONING CARD -->
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:background="@drawable/home_card_bg"
+                android:padding="16dp"
+                android:elevation="2dp">
+
+                <TextView
+                    android:id="@+id/pos_header"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="POSITIONING (X/Y/Z)"
+                    android:textColor="@color/primary_blue"
+                    android:textSize="12sp"
+                    android:fontFamily="sans-serif-bold"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"/>
+
+                <!-- WPos -->
+                <TextView
+                    android:id="@+id/wpos_title"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Work Position (WPos)"
+                    android:textColor="@color/text_color"
+                    android:fontFamily="sans-serif-bold"
+                    android:layout_marginTop="12dp"
+                    app:layout_constraintTop_toBottomOf="@id/pos_header"
+                    app:layout_constraintStart_toStartOf="parent"/>
+
+                <LinearLayout
+                    android:id="@+id/wpos_row"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:orientation="horizontal"
+                    app:layout_constraintTop_toBottomOf="@id/wpos_title"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent">
+
+                    <TextView
+                        android:id="@+id/val_x"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="X: 0.00"
+                        android:textColor="@color/text_color"
+                        android:typeface="monospace"/>
+
+                    <TextView
+                        android:id="@+id/val_y"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="Y: 0.00"
+                        android:textColor="@color/text_color"
+                        android:typeface="monospace"/>
+
+                    <TextView
+                        android:id="@+id/val_z"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="Z: 0.00"
+                        android:textColor="@color/text_color"
+                        android:typeface="monospace"/>
+                </LinearLayout>
+
+                <!-- MPos -->
+                <TextView
+                    android:id="@+id/mpos_title"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Machine Position (MPos)"
+                    android:textColor="@color/text_grey"
+                    android:fontFamily="sans-serif-bold"
+                    android:layout_marginTop="12dp"
+                    app:layout_constraintTop_toBottomOf="@id/wpos_row"
+                    app:layout_constraintStart_toStartOf="parent"/>
+
+                <LinearLayout
+                    android:id="@+id/mpos_row"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:orientation="horizontal"
+                    app:layout_constraintTop_toBottomOf="@id/mpos_title"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent">
+
+                    <TextView
+                        android:id="@+id/mval_x"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="X: 0.00"
+                        android:textColor="@color/text_grey"
+                        android:typeface="monospace"/>
+
+                    <TextView
+                        android:id="@+id/mval_y"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="Y: 0.00"
+                        android:textColor="@color/text_grey"
+                        android:typeface="monospace"/>
+
+                    <TextView
+                        android:id="@+id/mval_z"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="Z: 0.00"
+                        android:textColor="@color/text_grey"
+                        android:typeface="monospace"/>
+                </LinearLayout>
+
+                <!-- Jog Step Control -->
+                <LinearLayout
+                    android:id="@+id/jog_step_row"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    app:layout_constraintTop_toBottomOf="@id/mpos_row">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Step Size (mm):"
+                        android:textColor="@color/text_color"
+                        android:textSize="12sp"
+                        android:fontFamily="sans-serif-medium"/>
+
+                    <EditText
+                        android:id="@+id/edit_jog_step"
+                        android:layout_width="0dp"
+                        android:layout_height="40dp"
+                        android:layout_weight="1"
+                        android:layout_marginStart="12dp"
+                        android:background="@drawable/input_field_bg"
+                        android:gravity="center"
+                        android:inputType="numberDecimal"
+                        android:text="10.0"
+                        android:textColor="@color/text_color"
+                        android:textSize="14sp"/>
+
+                    <Button
+                        android:id="@+id/btn_step_dec"
+                        android:layout_width="40dp"
+                        android:layout_height="40dp"
+                        android:layout_marginStart="8dp"
+                        android:text="-"
+                        android:padding="0dp"
+                        style="@style/Widget.MaterialComponents.Button.OutlinedButton"/>
+
+                    <Button
+                        android:id="@+id/btn_step_inc"
+                        android:layout_width="40dp"
+                        android:layout_height="40dp"
+                        android:layout_marginStart="4dp"
+                        android:text="+"
+                        android:padding="0dp"
+                        style="@style/Widget.MaterialComponents.Button.OutlinedButton"/>
+                </LinearLayout>
+
+                <!-- JOG GRID -->
+                <GridLayout
+                    android:id="@+id/jog_grid"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp"
+                    android:columnCount="3"
+                    app:layout_constraintTop_toBottomOf="@id/jog_step_row"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent">
+
+                    <ImageButton
+                        android:id="@+id/btn_up_left"
+                        android:layout_width="56dp"
+                        android:layout_height="56dp"
+                        android:layout_margin="6dp"
+                        android:background="@drawable/home_card_bg"
+                        android:rotation="-45"
+                        android:src="@android:drawable/arrow_up_float"
+                        app:tint="@color/primary_blue"
+                        android:contentDescription="Up Left"/>
+
+                    <ImageButton
+                        android:id="@+id/btn_up"
+                        android:layout_width="56dp"
+                        android:layout_height="56dp"
+                        android:layout_margin="6dp"
+                        android:background="@drawable/home_card_bg"
+                        android:src="@android:drawable/arrow_up_float"
+                        app:tint="@color/primary_blue"
+                        android:contentDescription="Up"/>
+
+                    <ImageButton
+                        android:id="@+id/btn_up_right"
+                        android:layout_width="56dp"
+                        android:layout_height="56dp"
+                        android:layout_margin="6dp"
+                        android:background="@drawable/home_card_bg"
+                        android:rotation="45"
+                        android:src="@android:drawable/arrow_up_float"
+                        app:tint="@color/primary_blue"
+                        android:contentDescription="Up Right"/>
+
+                    <ImageButton
+                        android:id="@+id/btn_left"
+                        android:layout_width="56dp"
+                        android:layout_height="56dp"
+                        android:layout_margin="6dp"
+                        android:background="@drawable/home_card_bg"
+                        android:rotation="90"
+                        android:src="@android:drawable/arrow_down_float"
+                        app:tint="@color/primary_blue"
+                        android:contentDescription="Left"/>
+
+                    <ImageButton
+                        android:id="@+id/btn_origin"
+                        android:layout_width="56dp"
+                        android:layout_height="56dp"
+                        android:layout_margin="6dp"
+                        android:background="@drawable/btn_direction_bg"
+                        android:src="@android:drawable/ic_menu_mylocation"
+                        app:tint="@color/white"
+                        android:contentDescription="Origin"/>
+
+                    <ImageButton
+                        android:id="@+id/btn_right"
+                        android:layout_width="56dp"
+                        android:layout_height="56dp"
+                        android:layout_margin="6dp"
+                        android:background="@drawable/home_card_bg"
+                        android:rotation="270"
+                        android:src="@android:drawable/arrow_down_float"
+                        app:tint="@color/primary_blue"
+                        android:contentDescription="Right"/>
+
+                    <ImageButton
+                        android:id="@+id/btn_down_left"
+                        android:layout_width="56dp"
+                        android:layout_height="56dp"
+                        android:layout_margin="6dp"
+                        android:background="@drawable/home_card_bg"
+                        android:rotation="45"
+                        android:src="@android:drawable/arrow_down_float"
+                        app:tint="@color/primary_blue"
+                        android:contentDescription="Down Left"/>
+
+                    <ImageButton
+                        android:id="@+id/btn_down"
+                        android:layout_width="56dp"
+                        android:layout_height="56dp"
+                        android:layout_margin="6dp"
+                        android:background="@drawable/home_card_bg"
+                        android:src="@android:drawable/arrow_down_float"
+                        app:tint="@color/primary_blue"
+                        android:contentDescription="Down"/>
+
+                    <ImageButton
+                        android:id="@+id/btn_down_right"
+                        android:layout_width="56dp"
+                        android:layout_height="56dp"
+                        android:layout_margin="6dp"
+                        android:background="@drawable/home_card_bg"
+                        android:rotation="-45"
+                        android:src="@android:drawable/arrow_down_float"
+                        app:tint="@color/primary_blue"
+                        android:contentDescription="Down Right"/>
+                </GridLayout>
+
+                <LinearLayout
+                    android:id="@+id/home_buttons_row"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:orientation="horizontal"
+                    app:layout_constraintTop_toBottomOf="@id/jog_grid"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent">
+
+                    <Button
+                        android:id="@+id/btn_x_home"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:layout_marginEnd="4dp"
+                        android:text="HOME X"
+                        style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                        android:textSize="12sp" />
+
+                    <Button
+                        android:id="@+id/btn_y_home"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:layout_marginStart="4dp"
+                        android:text="HOME Y"
+                        style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                        android:textSize="12sp" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/zero_buttons_row"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:orientation="horizontal"
+                    app:layout_constraintTop_toBottomOf="@id/home_buttons_row"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent">
+
+                    <Button
+                        android:id="@+id/btn_zero_x"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:layout_marginEnd="2dp"
+                        android:text="ZERO X"
+                        style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                        android:textSize="11sp" />
+
+                    <Button
+                        android:id="@+id/btn_zero_y"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:layout_marginHorizontal="2dp"
+                        android:text="ZERO Y"
+                        style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                        android:textSize="11sp" />
+
+                    <Button
+                        android:id="@+id/btn_zero_all"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:layout_marginStart="2dp"
+                        android:text="ZERO ALL"
+                        style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                        android:textSize="11sp" />
+                </LinearLayout>
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <!-- CONSOLE / LOG CARD -->
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:background="@drawable/home_card_bg"
+                android:padding="16dp"
+                android:elevation="2dp">
+
+                <TextView
+                    android:id="@+id/log_header"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="SYSTEM FEEDBACK &amp; COMMANDS"
+                    android:textColor="@color/text_grey"
+                    android:textSize="10sp"
+                    android:fontFamily="sans-serif-bold"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"/>
+
+                <ScrollView
+                    android:id="@+id/log_scroll"
+                    android:layout_width="0dp"
+                    android:layout_height="120dp"
+                    android:layout_marginTop="10dp"
+                    android:background="@color/input_bg"
+                    app:layout_constraintTop_toBottomOf="@id/log_header"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent">
+
+                    <TextView
+                        android:id="@+id/text_log_output"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:padding="12dp"
+                        android:text="> System Ready"
+                        android:textColor="@color/primary_blue"
+                        android:textSize="11sp"
+                        android:typeface="monospace"/>
+                </ScrollView>
+
+                <LinearLayout
+                    android:id="@+id/cmd_row"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:orientation="horizontal"
+                    app:layout_constraintTop_toBottomOf="@id/log_scroll"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent">
+
+                    <EditText
+                        android:id="@+id/edit_command"
+                        android:layout_width="0dp"
+                        android:layout_height="50dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/input_field_bg"
+                        android:hint="Enter G-code command..."
+                        android:textColor="@color/text_color"
+                        android:textColorHint="@color/text_grey"
+                        android:paddingHorizontal="16dp"
+                        android:textSize="13sp"/>
+
+                    <ImageButton
+                        android:id="@+id/btn_send_command"
+                        android:layout_width="50dp"
+                        android:layout_height="50dp"
+                        android:layout_marginStart="10dp"
+                        android:background="@drawable/btn_direction_bg"
+                        android:src="@android:drawable/ic_menu_send"
+                        app:tint="@color/white"
+                        android:contentDescription="Send"/>
+                </LinearLayout>
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+
+    <!-- FOOTER BUTTONS -->
+    <LinearLayout
+        android:id="@+id/footer_buttons"
+        android:layout_width="0dp"
+        android:layout_height="80dp"
+        android:orientation="horizontal"
+        android:padding="12dp"
+        android:background="@color/bg_color"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_export_data"
+            style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:layout_marginEnd="8dp"
+            android:text="EXPORT G-CODE"
+            android:textColor="@color/primary_blue"
+            app:strokeColor="@color/primary_blue"
+            app:cornerRadius="12dp"/>
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_new_job"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:layout_marginStart="8dp"
+            android:text="START NEW JOB"
+            android:textColor="@color/white"
+            android:backgroundTint="@color/primary_blue"
+            app:cornerRadius="12dp"/>
+    </LinearLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

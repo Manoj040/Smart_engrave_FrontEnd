@@ -1,0 +1,28 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Base application theme. -->
+    <style name="Base.Theme.SmartEngrave" parent="Theme.Material3.DayNight.NoActionBar">
+        <!-- System Splash Screen overrides for Android 12+ -->
+        <item name="android:windowSplashScreenAnimatedIcon">@android:color/transparent</item>
+        <item name="android:windowSplashScreenBackground">@color/splash_bg</item>
+
+        <!-- Use Sans-Serif for the clean modern look from the image -->
+        <item name="android:fontFamily">sans-serif</item>
+
+        <item name="android:windowIsTranslucent">true</item>
+        <item name="android:windowBackground">@color/bg_color</item>
+
+        <item name="colorPrimary">@color/primary_blue</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="colorPrimaryContainer">@color/primary_blue_light</item>
+        <item name="colorOnPrimaryContainer">@color/primary_blue</item>
+
+        <item name="android:statusBarColor">@color/bg_color</item>
+        <item name="android:windowLightStatusBar" tools:targetApi="m">true</item>
+
+        <!-- Standard colors -->
+        <item name="android:textColorPrimary">@color/text_color</item>
+        <item name="android:textColorSecondary">@color/text_grey</item>
+    </style>
+
+    <style name="Theme.SmartEngrave" parent="Base.Theme.SmartEngrave" />
+</resources>
